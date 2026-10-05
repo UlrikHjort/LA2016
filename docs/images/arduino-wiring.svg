@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 630" width="880" height="630" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13">
+<rect width="880" height="630" fill="#ffffff"/>
+<rect x="60" y="50" width="190" height="480" rx="6" fill="#f4f6f8" stroke="#222" stroke-width="2"/>
+<text x="155.0" y="72" text-anchor="middle" font-size="16" font-weight="bold">Arduino Uno</text>
+<text x="155.0" y="88" text-anchor="middle" fill="#666" font-size="11">logic_demo</text>
+<rect x="141.0" y="524" width="28" height="12" fill="#ccc" stroke="#222"/>
+<line x1="155.0" y1="536" x2="155.0" y2="570" stroke="#222" stroke-width="3"/>
+<text x="155.0" y="588" text-anchor="middle" fill="#444">USB to the PC</text>
+<rect x="630" y="50" width="190" height="480" rx="6" fill="#f4f6f8" stroke="#222" stroke-width="2"/>
+<text x="725.0" y="72" text-anchor="middle" font-size="16" font-weight="bold">Kingst LA2016</text>
+<text x="725.0" y="88" text-anchor="middle" fill="#666" font-size="11">logic analyzer</text>
+<rect x="711.0" y="524" width="28" height="12" fill="#ccc" stroke="#222"/>
+<line x1="725.0" y1="536" x2="725.0" y2="570" stroke="#222" stroke-width="3"/>
+<text x="725.0" y="588" text-anchor="middle" fill="#444">USB to the PC</text>
+<line x1="250" y1="100" x2="276" y2="100" stroke="#222" stroke-width="2"/>
+<text x="240" y="105" text-anchor="end" font-weight="bold">D9</text>
+<line x1="604" y1="100" x2="630" y2="100" stroke="#222" stroke-width="2"/>
+<text x="640" y="105" font-weight="bold">CH0</text>
+<text x="682" y="105" fill="#666" font-size="11">black wire</text>
+<line x1="276" y1="100" x2="604" y2="100" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="100" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="100" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="93" text-anchor="middle" fill="#333" font-size="12">1 kHz square wave</text>
+<line x1="250" y1="140" x2="276" y2="140" stroke="#222" stroke-width="2"/>
+<text x="240" y="145" text-anchor="end" font-weight="bold">D1 (TX)</text>
+<line x1="604" y1="140" x2="630" y2="140" stroke="#222" stroke-width="2"/>
+<text x="640" y="145" font-weight="bold">CH1</text>
+<text x="682" y="145" fill="#666" font-size="11">brown wire</text>
+<line x1="276" y1="140" x2="604" y2="140" stroke="#8b5a2b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="140" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="140" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="133" text-anchor="middle" fill="#333" font-size="12">UART TX, 115200 baud</text>
+<line x1="250" y1="180" x2="276" y2="180" stroke="#222" stroke-width="2"/>
+<text x="240" y="185" text-anchor="end" font-weight="bold">A5</text>
+<line x1="604" y1="180" x2="630" y2="180" stroke="#222" stroke-width="2"/>
+<text x="640" y="185" font-weight="bold">CH2</text>
+<text x="682" y="185" fill="#666" font-size="11">red wire</text>
+<line x1="276" y1="180" x2="604" y2="180" stroke="#d62828" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="180" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="180" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="173" text-anchor="middle" fill="#333" font-size="12">I2C SCL</text>
+<line x1="250" y1="220" x2="276" y2="220" stroke="#222" stroke-width="2"/>
+<text x="240" y="225" text-anchor="end" font-weight="bold">A4</text>
+<line x1="604" y1="220" x2="630" y2="220" stroke="#222" stroke-width="2"/>
+<text x="640" y="225" font-weight="bold">CH3</text>
+<text x="682" y="225" fill="#666" font-size="11">orange wire</text>
+<line x1="276" y1="220" x2="604" y2="220" stroke="#f08c00" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="220" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="220" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="213" text-anchor="middle" fill="#333" font-size="12">I2C SDA</text>
+<line x1="250" y1="260" x2="276" y2="260" stroke="#222" stroke-width="2"/>
+<text x="240" y="265" text-anchor="end" font-weight="bold">D13</text>
+<line x1="604" y1="260" x2="630" y2="260" stroke="#222" stroke-width="2"/>
+<text x="640" y="265" font-weight="bold">CH4</text>
+<text x="682" y="265" fill="#666" font-size="11">yellow wire</text>
+<line x1="276" y1="260" x2="604" y2="260" stroke="#e0c000" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="260" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="260" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="253" text-anchor="middle" fill="#333" font-size="12">SPI SCK</text>
+<line x1="250" y1="300" x2="276" y2="300" stroke="#222" stroke-width="2"/>
+<text x="240" y="305" text-anchor="end" font-weight="bold">D11</text>
+<line x1="604" y1="300" x2="630" y2="300" stroke="#222" stroke-width="2"/>
+<text x="640" y="305" font-weight="bold">CH5</text>
+<text x="682" y="305" fill="#666" font-size="11">green wire</text>
+<line x1="276" y1="300" x2="604" y2="300" stroke="#2f9e44" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="300" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="300" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="293" text-anchor="middle" fill="#333" font-size="12">SPI MOSI</text>
+<line x1="250" y1="340" x2="276" y2="340" stroke="#222" stroke-width="2"/>
+<text x="240" y="345" text-anchor="end" font-weight="bold">D12</text>
+<line x1="604" y1="340" x2="630" y2="340" stroke="#222" stroke-width="2"/>
+<text x="640" y="345" font-weight="bold">CH6</text>
+<text x="682" y="345" fill="#666" font-size="11">blue wire</text>
+<line x1="276" y1="340" x2="604" y2="340" stroke="#1c6fd6" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="340" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="340" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="333" text-anchor="middle" fill="#333" font-size="12">SPI MISO</text>
+<line x1="250" y1="380" x2="276" y2="380" stroke="#222" stroke-width="2"/>
+<text x="240" y="385" text-anchor="end" font-weight="bold">D8</text>
+<line x1="250" y1="420" x2="276" y2="420" stroke="#222" stroke-width="2"/>
+<text x="240" y="425" text-anchor="end" font-weight="bold">D10</text>
+<line x1="604" y1="420" x2="630" y2="420" stroke="#222" stroke-width="2"/>
+<text x="640" y="425" font-weight="bold">CH7</text>
+<text x="682" y="425" fill="#666" font-size="11">violet wire</text>
+<line x1="276" y1="420" x2="604" y2="420" stroke="#9c4fd6" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="420" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="420" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="413" text-anchor="middle" fill="#333" font-size="12">SPI CS</text>
+<line x1="250" y1="460" x2="276" y2="460" stroke="#222" stroke-width="2"/>
+<text x="240" y="465" text-anchor="end" font-weight="bold">D3</text>
+<line x1="604" y1="460" x2="630" y2="460" stroke="#222" stroke-width="2"/>
+<text x="640" y="465" font-weight="bold">CH8</text>
+<text x="682" y="465" fill="#666" font-size="11">grey wire</text>
+<line x1="276" y1="460" x2="604" y2="460" stroke="#8a8a8a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="460" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="460" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="453" text-anchor="middle" fill="#333" font-size="12">10 kHz, 25 % high</text>
+<line x1="250" y1="500" x2="276" y2="500" stroke="#222" stroke-width="2"/>
+<text x="240" y="505" text-anchor="end" font-weight="bold">GND</text>
+<line x1="604" y1="500" x2="630" y2="500" stroke="#222" stroke-width="2"/>
+<text x="640" y="505" font-weight="bold">GND</text>
+<text x="682" y="505" fill="#666" font-size="11">black wire</text>
+<line x1="276" y1="500" x2="604" y2="500" stroke="#222222" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="276" cy="500" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="604" cy="500" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="470.0" y="493" text-anchor="middle" fill="#333" font-size="12">ground</text>
+<path d="M 276 380 H 314 Q 322 380 322 372 V 340" fill="none" stroke="#555" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 5"/>
+<circle cx="276" cy="380" r="3.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="322" cy="340" r="4.5" fill="#222"/>
+<text x="334" y="385" fill="#333" font-size="12">jumper D8 to D12: the SPI device's answer</text>
+<line x1="350.0" y1="500" x2="350.0" y2="514" stroke="#222" stroke-width="2"/>
+<line x1="339.0" y1="514" x2="361.0" y2="514" stroke="#222" stroke-width="2"/>
+<line x1="343.0" y1="518" x2="357.0" y2="518" stroke="#222" stroke-width="2"/>
+<line x1="347.0" y1="522" x2="353.0" y2="522" stroke="#222" stroke-width="2"/>
+<circle cx="350.0" cy="500" r="4" fill="#222"/>
+<text x="440.0" y="28" text-anchor="middle" font-size="17" font-weight="bold">Test signals: an Arduino Uno on the logic analyzer</text>
+</svg>

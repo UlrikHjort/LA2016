@@ -1,0 +1,15 @@
+{
+  "rate": 100000000,
+  "samples": 1000000,
+  "threshold": 1.6,
+  "pre": 10,
+  "stream": false,
+  "channels": 433,
+  "trigger": "4r",
+  "decoders": [],
+  "names": {"0": "HIGH", "4": "SYNC", "5": "SINE", "7": "LOW", "8": "COSINE"},
+  "format": "hex",
+  "all_channels": false,
+  "repeat": false,
+  "view": {"first": -2000, "last": 14000, "relative": "trigger"}
+}

@@ -1,0 +1,23 @@
+# logicbridge-server as a systemd user service, installed by "make install".
+#
+#   systemctl --user enable --now logicbridge-server
+#
+# Its options come from ~/.config/logicbridge/server.conf, e.g. to serve
+# the network and browsers:
+#   LOGICBRIDGE_SERVER_ARGS=--listen 0.0.0.0 --web 8080
+# Without the file it serves this computer only, on port 5027.
+# Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+[Unit]
+Description=LogicBridge logic analyzer server (logicbridge-server)
+Documentation=file://@DOCDIR@/README.md
+
+[Service]
+EnvironmentFile=-%h/.config/logicbridge/server.conf
+ExecStart=@BINDIR@/logicbridge-server $LOGICBRIDGE_SERVER_ARGS
+# The analyzer may not be plugged in yet: try again
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

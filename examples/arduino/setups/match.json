@@ -1,0 +1,21 @@
+{
+  "rate": 2000000,
+  "samples": 1000000,
+  "threshold": 1.6,
+  "pre": 10,
+  "stream": false,
+  "gate": false,
+  "channels": 511,
+  "trigger": "",
+  "stop_on": "",
+  "decoders": [
+    {"protocol": "uart", "ch": 1, "baud": 115200, "bits": 8, "parity": "none",
+     "stop": 1.0, "inverted": false}
+  ],
+  "match": {"ch": 1, "text": "Arduino", "hex": false},
+  "names": {"1": "TX"},
+  "format": "ascii",
+  "all_channels": false,
+  "repeat": false,
+  "view": {"first": -1200, "last": 4000, "relative": "trigger"}
+}

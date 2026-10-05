@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- The browser client of logicbridge-server (logicbridge-server --web PORT).
+     Speaks docs/PROTOCOL.md over a WebSocket at /ws.
+     Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="title" id="title">LogicBridge</span>
+  <button id="run" title="Capture (Space, with the pointer in the display)">Run</button>
+  <button id="stop">Stop</button>
+  <label title="Capture again and again, keeping the view, until Stop"><input id="repeat" type="checkbox"> Repeat</label>
+  <label>Rate <select id="rate"></select></label>
+  <label>Samples <select id="samples"></select></label>
+  <label title="The input threshold, by the logic's supply">Logic <select id="logic"></select></label>
+  <label><input id="threshold" type="number" min="-4" max="4" step="0.05" value="1.6" title="The input threshold"> V</label>
+  <label>Pre-trigger <input id="pre" type="number" min="0" max="100" step="5" value="10"> %</label>
+  <label title="Stream over USB instead of capturing into the analyzer's memory (no trigger)"><input id="stream" type="checkbox"> Stream</label>
+  <label title="Stream, and keep every stretch from the trigger to the stop condition, until Samples are full or Stop (PageDown, PageUp: from segment to segment)"><input id="gate" type="checkbox"> Segments</label>
+  <span class="connection" id="connection">connecting ...</span>
+</header>
+<header class="bar second">
+  <button id="file">File ▾</button>
+  <label title="Rows for all 16 channels, not only those on, captured or decoded"><input id="all-channels" type="checkbox"> All channels</label>
+  <label>Decoded values <select id="format">
+    <option>hex</option><option>ascii</option><option>dec</option></select></label>
+  <button id="remove-decoders" title="Decoders are set per channel: right-click a channel's label">Remove decoders</button>
+  <span class="gap"></span>
+  <span class="pwm" id="pwm1"><label><input type="checkbox"> PWM1</label>
+    <input class="freq" type="number" min="1" max="20000000" value="1000"> Hz
+    <input class="duty" type="number" min="0" max="100" value="50"> %</span>
+  <span class="pwm" id="pwm2"><label><input type="checkbox"> PWM2</label>
+    <input class="freq" type="number" min="1" max="20000000" value="1000"> Hz
+    <input class="duty" type="number" min="0" max="100" value="50"> %</span>
+  <input id="setup-file" type="file" accept=".json,application/json" hidden>
+</header>
+
+<main>
+  <canvas id="wave"></canvas>
+  <div class="footer" id="footer"></div>
+  <div class="tables">
+  <section class="decoded" id="decoded" hidden>
+    <div class="decoded-bar">
+      <label>Find <input id="find" type="search" size="24"
+        title="Text in a type or value, a text the data spells (Hello), or hex bytes in a row (48 65 6C)"></label>
+      <span id="decoded-count"></span>
+    </div>
+    <div class="decoded-table">
+      <table>
+        <thead><tr><th>Time</th><th>Channel</th><th>Type</th><th>Value</th><th></th></tr></thead>
+        <tbody id="decoded-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="segments" id="segments" hidden>
+    <div class="decoded-bar"><span id="segments-count"></span></div>
+    <div class="decoded-table">
+      <table>
+        <thead><tr><th>#</th><th>Start</th><th>Length</th><th>Gap before</th></tr></thead>
+        <tbody id="segments-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+  <div class="status" id="status"></div>
+</main>
+
+<div class="menu" id="menu" hidden></div>
+
+<dialog id="match-dialog">
+  <form method="dialog">
+    <h3 id="match-title">Trigger on decoded data</h3>
+    <div class="fields">
+      <label>Find</label><input id="match-input" title="What the decoder must find, one after the other: text (Hello), or hex values (48 65 6C, 0x123)">
+      <label>as</label><select id="match-hex"><option value="">text</option><option value="1">hex values</option></select>
+      <label></label><span>The capture streams until it is found</span>
+    </div>
+    <div class="buttons">
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="default">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="name-dialog">
+  <form method="dialog">
+    <h3 id="name-title">Name</h3>
+    <div class="fields"><label>Name</label><input id="name-input" maxlength="12"></div>
+    <div class="buttons">
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="default">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="decoder-dialog">
+  <form method="dialog">
+    <h3 id="decoder-title">Decode</h3>
+    <div class="fields" id="decoder-fields"></div>
+    <div class="buttons">
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="default">Decode</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about" class="about">
+  <h2>LogicBridge</h2>
+  <p id="about-version"></p>
+  <canvas id="about-screen"></canvas>
+  <p>Made by Ulrik Hørlyk Hjort</p>
+  <p class="small">Software for Kingst logic analyzers, in Ada. MIT licence.</p>
+  <form method="dialog"><button id="about-close" autofocus>Close</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

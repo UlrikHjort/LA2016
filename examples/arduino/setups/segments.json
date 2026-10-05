@@ -1,0 +1,19 @@
+{
+  "rate": 2000000,
+  "samples": 1000000,
+  "threshold": 1.6,
+  "pre": 10,
+  "stream": false,
+  "gate": true,
+  "channels": 18,
+  "trigger": "4r",
+  "stop_on": "4f",
+  "decoders": [
+    {"protocol": "uart", "ch": 1, "baud": 115200, "bits": 8, "parity": "none",
+     "stop": 1.0, "inverted": false}
+  ],
+  "names": {"1": "TX", "4": "BURST"},
+  "format": "hex",
+  "all_channels": false,
+  "repeat": false
+}

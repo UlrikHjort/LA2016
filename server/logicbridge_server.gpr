@@ -1,0 +1,23 @@
+--  logicbridge-server: serves a Kingst logic analyzer (docs/PROTOCOL.md).
+--  Built by `make`, or: gprbuild -p -P server/logicbridge_server.gpr
+--  Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+with "gnatcoll";
+with "../kingst_lib";
+
+project Logicbridge_Server is
+
+   for Source_Dirs use ("src");
+   for Object_Dir  use "../obj/server";
+   for Exec_Dir    use "../bin";
+   for Main        use ("logicbridge_server.adb");
+
+   package Builder is
+      for Executable ("logicbridge_server.adb") use "logicbridge-server";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnatwa", "-gnato", "-gnat2012", "-O2");
+   end Compiler;
+
+end Logicbridge_Server;

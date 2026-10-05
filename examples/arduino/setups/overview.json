@@ -1,0 +1,53 @@
+{
+  "rate": 10000000,
+  "samples": 1000000,
+  "threshold": 1.6,
+  "pre": 30,
+  "stream": false,
+  "channels": 511,
+  "trigger": "7f",
+  "decoders": [
+    {
+      "protocol": "uart",
+      "ch": 1,
+      "baud": 115200,
+      "bits": 8,
+      "parity": "none",
+      "stop": 1.0,
+      "inverted": false
+    },
+    {
+      "protocol": "i2c",
+      "scl": 2,
+      "sda": 3
+    },
+    {
+      "protocol": "spi",
+      "role": "MOSI",
+      "cs": 7,
+      "cs_active": "low",
+      "clk": 4,
+      "data": 5,
+      "edge": "rising",
+      "width": 8,
+      "msb_first": true
+    },
+    {
+      "protocol": "spi",
+      "role": "MISO",
+      "cs": 7,
+      "cs_active": "low",
+      "clk": 4,
+      "data": 6,
+      "edge": "rising",
+      "width": 8,
+      "msb_first": true
+    }
+  ],
+  "format": "hex",
+  "view": {
+    "first": -25000,
+    "last": 15000,
+    "relative": "trigger"
+  }
+}

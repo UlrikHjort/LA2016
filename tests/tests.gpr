@@ -1,0 +1,17 @@
+--  Tests that need no analyzer.  Run by `make check`.
+--  Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+with "../kingst_lib";
+
+project Tests is
+
+   for Source_Dirs use (".");
+   for Object_Dir  use "../obj/tests";
+   for Exec_Dir    use "../obj/tests";
+   for Main        use ("test_decoders.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnatwa", "-gnato", "-gnata", "-gnat2012");
+   end Compiler;
+
+end Tests;

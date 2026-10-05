@@ -1,0 +1,22 @@
+--  la-cli: command line tool for Kingst logic analyzers.
+--  Built by `make`, or: gprbuild -p -P la_cli.gpr
+--  Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+with "kingst_lib";
+
+project La_Cli is
+
+   for Source_Dirs use ("cli");
+   for Object_Dir  use "obj/cli";
+   for Exec_Dir    use "bin";
+   for Main        use ("la_cli.adb");
+
+   package Builder is
+      for Executable ("la_cli.adb") use "la-cli";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnatwa", "-gnato", "-gnat2012", "-O2");
+   end Compiler;
+
+end La_Cli;

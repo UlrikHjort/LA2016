@@ -1,0 +1,61 @@
+#!/bin/sh
+#  Installs LogicBridge under @PREFIX@, with the udev rule that lets the
+#  analyzer on USB be used without root.  Made by "make package" for @ARCH@:
+#
+#    sudo ./install.sh
+#
+#  ./uninstall.sh removes it all again.
+# Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+set -e
+cd "$(dirname "$0")"
+
+if [ "$(id -u)" != 0 ]; then
+  echo "install.sh: run it as root: sudo ./install.sh" >&2
+  exit 1
+fi
+arch=$(dpkg --print-architecture 2>/dev/null || uname -m)
+if [ "$arch" != "@ARCH@" ]; then
+  echo "install.sh: this package is for @ARCH@, and this computer is $arch" >&2
+  exit 1
+fi
+
+#  File by file, making only the directories that are missing: existing
+#  ones (/, /usr, /etc ...) are not touched.  (Unpacking the tree over /
+#  with tar would set their modes, even with --no-overwrite-dir.)
+umask 022
+while read -r f; do
+  mkdir -p "$(dirname "$f")"
+  cp --preserve=mode "root$f" "$f"
+done < files
+
+getent group @UDEV_GROUP@ > /dev/null || groupadd --system @UDEV_GROUP@
+udevadm control --reload && udevadm trigger --subsystem-match=usb || true
+
+user=${SUDO_USER:-}
+echo "Installed under @PREFIX@: logicbridge-server, la-cli, the web interface,"
+echo "the documentation and the udev rule for the analyzer on USB."
+if ! ldconfig -p 2>/dev/null | grep -q 'libusb-1.0.so.0'; then
+  echo
+  echo "libusb is missing: sudo apt install libusb-1.0-0"
+fi
+if [ -n "$user" ] && ! id -nG "$user" | grep -qw @UDEV_GROUP@; then
+  echo
+  echo "For the analyzer on USB: sudo usermod -aG @UDEV_GROUP@ $user, and log in again."
+fi
+cat <<END
+
+The analyzer's firmware is Kingst's and is not in this package.  Copy the
+firmware/ directory of the computer where it was extracted (make firmware)
+here as ~/.local/share/logicbridge/firmware.
+
+To keep a server running, as yourself (not root), for the network, with
+the web interface on port 8080:
+
+  mkdir -p ~/.config/logicbridge
+  echo 'LOGICBRIDGE_SERVER_ARGS=--listen 0.0.0.0 --web 8080' > ~/.config/logicbridge/server.conf
+  systemctl --user daemon-reload
+  systemctl --user enable --now logicbridge-server
+  sudo loginctl enable-linger ${user:-\$USER}     # start it at boot, without a login
+
+The protocol has no password: only on a network you trust.
+END

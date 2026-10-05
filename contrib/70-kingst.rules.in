@@ -1,0 +1,12 @@
+# Access to Kingst logic analyzers on USB (vendor 77a1) without root, for
+# logicbridge-server and la-cli.  Installed by "sudo make install-udev".
+#
+# The analyzer goes to the @UDEV_GROUP@ group; its members can use it, also
+# from a service that runs without a login.  uaccess also gives it to whoever is logged in at the
+# computer, which covers systems without that group; it only works from a
+# file that sorts before systemd's 73-seat-late.rules, hence the 70.  The
+# analyzer comes back as a new device once its firmware is loaded; the
+# rule then applies again.
+# Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="77a1", GROUP="@UDEV_GROUP@", MODE="0660", TAG+="uaccess"

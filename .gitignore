@@ -1,0 +1,63 @@
+#  What is not published: built files, Kingst's firmware, captures and
+#  what the programs and tests write.
+#  Copyright (C) 2026 By Ulrik Hørlyk Hjort; MIT licence, see LICENSE.
+
+#  --- Kingst's MCU firmware and FPGA bitstreams ----------------------------
+#  Extracted locally from KingstVIS (make firmware), never redistributed
+#  (see README.md): the folder, and the files wherever a copy lands
+firmware/
+*.fw
+*.bitstream
+#  KingstVIS itself, if unpacked here
+KingstVIS*/
+
+#  --- Built ----------------------------------------------------------------
+obj/
+bin/
+#  make package
+dist/
+#  GNAT and gprbuild leftovers
+*.ali
+*.o
+*.a
+b~*.ad[sb]
+b__*.ad[sb]
+*.bexch
+auto.cgpr
+gpr_query.db*
+#  Arduino builds (make in examples/arduino)
+examples/arduino/*.elf
+examples/arduino/*.hex
+examples/arduino/.defs
+
+#  --- Captures and what the programs save ----------------------------------
+#  VCD captures, and files saved from the GUIs or by the scripts (PNG and
+#  CSV only at the top level and in examples/: the documentation's own
+#  pictures stay in docs/images)
+*.vcd
+/*.png
+/*.csv
+examples/**/*.png
+examples/**/*.csv
+#  Setups saved with the default names (the examples' own are in setups/)
+/setup.json
+/capture.png
+/decoded.csv
+/segments.csv
+
+#  --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+
+#  --- Editors and systems --------------------------------------------------
+*~
+.*.swp
+.*.swo
+\#*\#
+.#*
+.DS_Store
+.vscode/
+.idea/
+
+#  --- Per-machine Claude Code settings, not shared -------------------------
+.claude/settings.local.json

@@ -1,0 +1,40 @@
+{
+  "rate": 20000000,
+  "samples": 1000000,
+  "threshold": 1.6,
+  "pre": 10,
+  "stream": false,
+  "gate": false,
+  "channels": 385,
+  "trigger": "8f",
+  "stop_on": "",
+  "decoders": [
+    {
+      "protocol": "onewire",
+      "ch": 0
+    },
+    {
+      "protocol": "ws2812",
+      "ch": 7,
+      "order": "grb"
+    },
+    {
+      "protocol": "can",
+      "ch": 8,
+      "bitrate": 125000
+    }
+  ],
+  "names": {
+    "0": "1-WIRE",
+    "7": "LEDS",
+    "8": "CAN TX"
+  },
+  "format": "hex",
+  "all_channels": false,
+  "repeat": false,
+  "view": {
+    "first": -9000,
+    "last": 15000,
+    "relative": "trigger"
+  }
+}

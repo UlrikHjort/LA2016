@@ -1,0 +1,20 @@
+{
+  "rate": 20000000,
+  "samples": 10000000,
+  "threshold": 1.6,
+  "pre": 1,
+  "stream": false,
+  "channels": 511,
+  "trigger": "7f",
+  "stop_on": "7r",
+  "decoders": [
+    {"protocol": "spi", "role": "MOSI", "cs": 7, "cs_active": "low", "clk": 4, "data": 5,
+     "edge": "rising", "width": 8, "msb_first": true},
+    {"protocol": "spi", "role": "MISO", "cs": 7, "cs_active": "low", "clk": 4, "data": 6,
+     "edge": "rising", "width": 8, "msb_first": true}
+  ],
+  "names": {"4": "SCK", "5": "MOSI", "6": "MISO", "7": "CS"},
+  "format": "hex",
+  "all_channels": false,
+  "repeat": false
+}
